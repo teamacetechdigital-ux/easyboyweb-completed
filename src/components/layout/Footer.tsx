@@ -10,7 +10,7 @@ import youtubeIcon from "../../../public/imgs/youtube_icon.svg";
 import emailSendIcon from "../../../public/imgs/emailSend_icon.svg";
 import phoneIcon from "../../../public/imgs/phone.svg";
 import FooterWatermark from "./FooterWatermark";
-
+// commits
 const quickLinks = [
   { label: "Home", href: "/" },
   { label: "Easyboyweb Pro", href: "/pro" },
