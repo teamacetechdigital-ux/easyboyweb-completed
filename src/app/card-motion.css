@@ -1,0 +1,314 @@
+/* Card-specific interactions; typography and layout stay in consistency.css.
+   main[class] outranks the legacy page-specific hover rules on every route. */
+.gsap-page-root main[class] :is(.skill-box, .service-slider-card, .service-index-card) {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transition: transform 450ms var(--site-motion-ease),
+    box-shadow 450ms ease, border-color 450ms ease;
+}
+
+.gsap-page-root main[class] :is(.skill-box, .service-slider-card, .service-index-card)::after {
+  content: "";
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: auto;
+  height: auto;
+  border: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 25%, #0393e712 48%, #ffffff30 52%, transparent 75%);
+  opacity: 0;
+  transform: translateX(-110%);
+  transition: transform 850ms var(--site-motion-ease), opacity 250ms ease;
+}
+
+.gsap-page-root main[class] :is(.skill-box .skill-icon img, .service-slider-icon img, .service-index-card img) {
+  transition: transform 450ms var(--site-motion-ease), rotate 450ms ease;
+}
+
+.gsap-page-root main[class] :is(.identity-card, .custom-software-card, .maintenance-benefit-card,
+  .maintenance-service-card, .hosting-service-card, .digital-benefit-card, .seo-box, .seo-short-txt-box) {
+  transition: transform 400ms var(--site-motion-ease),
+    box-shadow 400ms ease, border-color 400ms ease;
+}
+
+.gsap-page-root main.digital-marketing-page .digital-benefit-card {
+  transition: background-color 400ms ease;
+}
+
+.gsap-page-root main[class] :is(.identity-icon img, .maintenance-service-icon img, .hosting-service-card > img) {
+  transition: scale 400ms var(--site-motion-ease), rotate 400ms var(--site-motion-ease);
+}
+
+.gsap-page-root main[class] :is(.easy-point, .website-crm-card, .help-step, .how-we-work-step) {
+  transition: transform 400ms var(--site-motion-ease), box-shadow 400ms ease, border-color 400ms ease;
+}
+
+.gsap-page-root main[class] :is(.help-number-hexagon, .how-we-work-number) {
+  transition: scale 450ms var(--site-motion-ease), transform 450ms var(--site-motion-ease);
+}
+
+.gsap-page-root main[class] .help-number-hexagon {
+  transition: scale 450ms var(--site-motion-ease), transform 900ms cubic-bezier(.2, .8, .2, 1);
+}
+
+.gsap-page-root main[class] :is(.custom-ai-card, .ai-call-agent-card, .business-growth-card,
+  .business-tool-card, .need-more-card, .pricing-plan-card, [data-card-motion="product"]) {
+  transition: transform 450ms var(--site-motion-ease),
+    box-shadow 450ms ease, border-color 450ms ease;
+}
+
+.gsap-page-root main.pro-page :is(.landing-benefit-icon, .business-tool-icon, .need-more-icon, [data-card-icon]) {
+  transition: transform 450ms var(--site-motion-ease);
+}
+
+.gsap-page-root main.pro-page :is([data-card-motion], [data-reveal-card])[style*="opacity"] {
+  transition: none;
+}
+
+.gsap-page-root main[class] :is(.portfolio-slide, .our-work-card, .technology-blog-card) {
+  transition: transform 500ms var(--site-motion-ease), box-shadow 500ms ease;
+}
+
+.gsap-page-root main[class] .services-slider {
+  padding-block: 14px 24px;
+}
+
+/* Reset legacy individual transforms; each card now has one transform owner. */
+.gsap-page-root main[class] :is(.skill-box, .service-slider-card, .service-index-card, .identity-card, .custom-software-card, .maintenance-benefit-card, .maintenance-service-card, .hosting-service-card, .digital-benefit-card, .seo-box, .seo-short-txt-box, .easy-point, .website-crm-card, .help-step, .how-we-work-step, .custom-ai-card, .ai-call-agent-card, .business-growth-card, .business-tool-card, .need-more-card, .pricing-plan-card, .portfolio-slide, .our-work-card, .technology-blog-card) {
+  translate: none !important;
+  rotate: none !important;
+  scale: none !important;
+  transform: none;
+  padding: 20px;
+}
+
+/* GSAP owns the entrance; CSS transitions resume when it clears inline opacity. */
+.gsap-page-root main[class] :is(.skill-box, .service-slider-card, .service-index-card, .identity-card, .custom-software-card, .maintenance-benefit-card, .maintenance-service-card, .hosting-service-card, .digital-benefit-card, .seo-box, .seo-short-txt-box, .easy-point, .website-crm-card, .help-step, .how-we-work-step, .custom-ai-card, .ai-call-agent-card, .business-growth-card, .business-tool-card, .need-more-card, .pricing-plan-card, .portfolio-slide, .our-work-card, .technology-blog-card)[style*="opacity"] {
+  transition: none;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+
+  /* Services: a soft lift, light sweep and floating icon. */
+  .gsap-page-root main[class] :is(.skill-box, .service-slider-card, .service-index-card):is(:hover, :focus-within) {
+    transform: translateY(-8px) rotate(-.6deg);
+    border-color: #0393e780;
+    box-shadow: 0 20px 40px #0393e726;
+  }
+
+  .gsap-page-root main[class] :is(.skill-box, .service-slider-card, .service-index-card):is(:hover, :focus-within)::after {
+    opacity: 1;
+    transform: translateX(110%);
+  }
+
+  .gsap-page-root main[class] .skill-box:is(:hover, :focus-within) .skill-icon img,
+  .gsap-page-root main[class] .service-slider-card:is(:hover, :focus-within) .service-slider-icon img,
+  .gsap-page-root main[class] .service-index-card:is(:hover, :focus-within) img {
+    translate: 0 -5px;
+    scale: 1.12;
+    rotate: 0deg;
+  }
+
+  /* Trust/features: expand slightly into a blue inset frame. */
+  .gsap-page-root main[class] :is(.identity-card, .custom-software-card, .maintenance-benefit-card,
+    .maintenance-service-card, .hosting-service-card, .seo-box, .seo-short-txt-box):is(:hover, :focus-within) {
+    transform: translateY(-3px) scale(1.015);
+    border-color: #0393e770;
+    box-shadow: inset 0 0 0 2px #0393e74d, 0 12px 26px #0393e71c;
+    border-radius: 22px;
+  }
+
+  /* Divider-based branding features need a highlight without an extra frame. */
+  .gsap-page-root main.digital-marketing-page .digital-benefit-card:is(:hover, :focus-within) {
+    background-color: #0393e708;
+    box-shadow: none;
+  }
+
+  .gsap-page-root main[class] .identity-card:is(:hover, :focus-within) .identity-icon img {
+    animation: none;
+    rotate: 8deg;
+    scale: 1.1;
+  }
+
+  /* Steps/CRM: a sideways nudge follows the direction of the process. */
+  .gsap-page-root main[class] :is(.easy-point, .website-crm-card):is(:hover, :focus-within) {
+    transform: translateX(6px);
+    box-shadow: -4px 0 0 #0393e7, 0 10px 24px #0393e71a;
+  }
+
+  .gsap-page-root main[class] :is(.help-step, .how-we-work-step):is(:hover, :focus-within) {
+    transform: translateY(-4px);
+  }
+
+  .gsap-page-root main[class] .help-step:is(:hover, :focus-within) .help-number-hexagon,
+  .gsap-page-root main[class] .how-we-work-step:is(:hover, :focus-within) .how-we-work-number {
+    transform: rotate(360deg) scale(1.1);
+  }
+
+  /* Product/pricing: a restrained zoom with a deeper shadow. */
+  .gsap-page-root main[class] :is(.custom-ai-card, .ai-call-agent-card, .business-growth-card,
+    .business-tool-card, .need-more-card, .pricing-plan-card, [data-card-motion="product"]):is(:hover, :focus-within) {
+    transform: translateY(-6px) scale(1.01);
+    box-shadow: 0 22px 42px #10253822;
+  }
+
+  .gsap-page-root main.pro-page :is(.business-tool-card, .need-more-card, [data-card-motion="product"]):is(:hover, :focus-within) :is(.landing-benefit-icon, .business-tool-icon, .need-more-icon, [data-card-icon]) {
+    transform: translateY(-3px) scale(1.08);
+  }
+
+  /* Project images retain their own zoom/shine and gain a small card lift. */
+  .gsap-page-root main[class] :is(.portfolio-slide, .our-work-card, .technology-blog-card):is(:hover, :focus-within) {
+    transform: translateY(-5px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .gsap-page-root main[class] :is(.skill-box, .service-slider-card, .service-index-card,
+    .identity-card, .custom-software-card, .maintenance-benefit-card, .maintenance-service-card,
+    .hosting-service-card, .digital-benefit-card, .seo-box, .seo-short-txt-box,
+    .easy-point, .website-crm-card, .help-step, .how-we-work-step, .custom-ai-card,
+    .ai-call-agent-card, .business-growth-card, .business-tool-card, .need-more-card,
+    .pricing-plan-card, .portfolio-slide, .our-work-card, .technology-blog-card, [data-card-motion], [data-reveal-card]) {
+    translate: none !important;
+    rotate: none !important;
+    scale: none !important;
+    transform: none !important;
+  }
+
+  .gsap-page-root main.pro-page :is(.landing-benefit-icon, .business-tool-icon, .need-more-icon, [data-card-icon]) {
+    transition: none;
+    transform: none;
+  }
+
+  .gsap-page-root main[class] :is(.skill-box, .service-slider-card, .service-index-card)::after {
+    display: none;
+  }
+}
+
+/* Hosting features: three balanced cards with a soft blue highlight. */
+.gsap-page-root main.responsive-website-page .hosting-focus-section .hosting-services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  align-items: stretch;
+  gap: 24px;
+  margin-top: 40px;
+}
+
+.gsap-page-root main.responsive-website-page .hosting-services-grid .hosting-service-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  justify-content: flex-start;
+  gap: 18px;
+  padding: 28px;
+  border: 1px solid #96cde52b;
+  border-image: none;
+  border-radius: 20px;
+  background: radial-gradient(ellipse at 100% 0%, #0393e719, transparent 65%), linear-gradient(145deg, #ffffff0c, #ffffff03);
+  box-shadow: 0 8px 24px #10233518;
+  transition: transform 450ms var(--site-motion-ease), border-color 450ms ease, box-shadow 450ms ease;
+}
+
+.gsap-page-root main.responsive-website-page .hosting-services-grid .hosting-service-card[style*="opacity"] {
+  transition: none;
+}
+
+.gsap-page-root main.responsive-website-page .hosting-services-grid .hosting-service-card::before {
+  content: "";
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: auto;
+  height: auto;
+  pointer-events: none;
+  border: 0;
+  border-radius: inherit;
+  background: linear-gradient(115deg, transparent 25%, #8edcff12 45%, #ffffff16 50%, transparent 72%);
+  opacity: 0;
+  transform: translateX(-130%);
+  transition: transform 850ms var(--site-motion-ease), opacity 250ms ease;
+}
+
+.gsap-page-root main.responsive-website-page .hosting-services-grid .hosting-card-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 72px;
+  width: 72px;
+  height: 72px;
+  border: 1px solid #8bd8ff38;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #0393e72b, #0393e70a);
+  box-shadow: inset 0 1px 0 #ffffff16;
+  transition: transform 450ms var(--site-motion-ease), box-shadow 450ms ease;
+}
+
+.gsap-page-root main.responsive-website-page .hosting-card-icon img {
+  width: 40px;
+  height: 40px;
+  margin: 0;
+  object-fit: contain;
+  filter: none;
+  transition: transform 450ms var(--site-motion-ease), rotate 450ms ease;
+}
+
+.gsap-page-root main.responsive-website-page .hosting-services-grid .hosting-service-card h3 {
+  margin: 0;
+  font-size: 20px !important;
+  line-height: 1.35 !important;
+  font-weight: 600;
+  color: #fff;
+}
+
+.gsap-page-root main.responsive-website-page .hosting-services-grid .hosting-service-card p {
+  max-width: 36ch;
+  margin: 0;
+  font-size: 16px !important;
+  line-height: 1.65 !important;
+  font-weight: 400;
+  color: #e0eaf2;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .gsap-page-root main.responsive-website-page .hosting-services-grid .hosting-service-card:is(:hover, :focus-within) {
+    transform: translateY(-8px);
+    border-color: #53c7ff99;
+    box-shadow: 0 18px 36px #10233540, 0 0 24px #0393e71f;
+  }
+  .gsap-page-root main.responsive-website-page .hosting-services-grid .hosting-service-card:is(:hover, :focus-within)::before {
+    opacity: 1;
+    transform: translateX(130%);
+  }
+  .gsap-page-root main.responsive-website-page .hosting-services-grid .hosting-service-card:is(:hover, :focus-within) .hosting-card-icon {
+    transform: translateY(-3px) rotate(-4deg);
+    box-shadow: 0 8px 20px #0393e733, inset 0 1px 0 #ffffff26;
+  }
+}
+
+@media (max-width: 1100px) {
+  .gsap-page-root main.responsive-website-page .hosting-focus-section .hosting-services-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+}
+
+@media (max-width: 600px) {
+  .gsap-page-root main.responsive-website-page .hosting-focus-section .hosting-services-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: auto;
+    gap: 16px;
+    margin-top: 28px;
+  }
+  .gsap-page-root main.responsive-website-page .hosting-services-grid .hosting-service-card { padding: 24px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gsap-page-root main.responsive-website-page .hosting-services-grid .hosting-service-card::before { display: none; }
+  .gsap-page-root main.responsive-website-page .hosting-card-icon { transition: none; }
+}
